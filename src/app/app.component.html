@@ -1,0 +1,43 @@
+<div class="app-shell">
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand">
+        <span class="brand-icon">🔬</span>
+        <div>
+          <h1 class="brand-title">OnPush Playground</h1>
+          <p class="brand-sub">Angular 18 · Change Detection na prática</p>
+        </div>
+      </div>
+      <div class="legend">
+        <span class="badge onpush">● OnPush</span>
+        <span class="badge default">● Default</span>
+      </div>
+    </div>
+  </header>
+
+  <nav class="tab-nav">
+    <div class="tab-nav-inner">
+      @for (tab of tabs; track tab.id) {
+        <button
+          class="tab-btn"
+          [class.active]="activeTab === tab.id"
+          (click)="setTab(tab.id)"
+        >
+          <span class="tab-icon">{{ tab.icon }}</span>
+          <span class="tab-label">{{ tab.label }}</span>
+          <span class="tab-desc">{{ tab.description }}</span>
+        </button>
+      }
+    </div>
+  </nav>
+
+  <main class="app-main">
+    @switch (activeTab) {
+      @case ('counter') { <app-counter-demo /> }
+      @case ('input')   { <app-input-demo /> }
+      @case ('async')   { <app-async-demo /> }
+      @case ('signals') { <app-signals-demo /> }
+      @case ('manual')  { <app-manual-demo /> }
+    }
+  </main>
+</div>

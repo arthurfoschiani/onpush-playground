@@ -1,0 +1,113 @@
+<section class="demo">
+  <div class="demo-header">
+    <h2 class="demo-title">🎛️ ChangeDetectorRef Manual</h2>
+    <p class="demo-subtitle">
+      Quando você precisa de controle total: <code>markForCheck</code>, <code>detectChanges</code>,
+      <code>detach</code> e <code>reattach</code>.
+    </p>
+  </div>
+
+  <div class="manual-grid">
+
+    <!-- markForCheck -->
+    <div class="manual-card">
+      <div class="card-title">
+        <span class="card-icon">✅</span>
+        <code>markForCheck()</code>
+      </div>
+      <p class="card-desc">
+        Marca o componente e seus ancestrais para checagem na próxima rodada de detecção.
+        Use quando o dado muda fora do fluxo normal (ex: callback assíncrono).
+      </p>
+      <div class="task-input-row">
+        <input
+          #taskInput
+          class="signal-input"
+          placeholder="Nome da tarefa…"
+          (keydown.enter)="addTask(taskInput.value); taskInput.value = ''"
+        />
+        <button class="btn primary" (click)="addTask(taskInput.value); taskInput.value = ''">
+          + Adicionar
+        </button>
+      </div>
+      <div class="task-list">
+        @if (tasks.length === 0) {
+          <div class="task-empty">Nenhuma tarefa. Adicione acima.</div>
+        }
+        @for (task of tasks; track task.id) {
+          <div class="task-item" [class.done]="task.done" (click)="toggleTask(task.id)">
+            <span class="task-check">{{ task.done ? '☑' : '☐' }}</span>
+            <span class="task-label">{{ task.label }}</span>
+            <span class="task-time">{{ task.addedAt }}</span>
+          </div>
+        }
+      </div>
+    </div>
+
+    <!-- runOutsideAngular -->
+    <div class="manual-card">
+      <div class="card-title">
+        <span class="card-icon">🌐</span>
+        <code>NgZone.runOutsideAngular()</code>
+      </div>
+      <p class="card-desc">
+        Executa código sem acionar a detecção de mudanças. Útil para timers de alta frequência,
+        animações ou eventos de scroll.
+      </p>
+      <div class="outside-value" [class.fresh]="outsideValue.includes('Zone.run')">
+        {{ outsideValue }}
+      </div>
+      <button class="btn primary" (click)="startOutsideTimer()">
+        ▶ Iniciar timer fora do NgZone
+      </button>
+      <div class="detection-log" style="margin-top:12px">
+        @if (outsideLog.length === 0) {
+          <span class="log-empty">Clique no botão para ver o que acontece.</span>
+        }
+        @for (entry of outsideLog; track $index) {
+          <div class="log-entry" [class.onpush-entry]="entry.startsWith('✅')" [class.default-entry]="entry.startsWith('  tick')">
+            {{ entry }}
+          </div>
+        }
+      </div>
+    </div>
+
+    <!-- detach / reattach -->
+    <div class="manual-card full-width">
+      <div class="card-title">
+        <span class="card-icon">🔌</span>
+        <code>detach()</code> / <code>reattach()</code> / <code>detectChanges()</code>
+      </div>
+      <p class="card-desc">
+        <code>detach()</code> remove o componente do ciclo de detecção completamente.
+        <code>detectChanges()</code> força uma verificação pontual. <code>reattach()</code> reconecta.
+      </p>
+      <div class="detach-row">
+        <div class="detach-counter" [class.detached]="isDetached">
+          <span class="dc-label">Counter interno</span>
+          <span class="dc-value">{{ detachCounter }}</span>
+          <span class="dc-status">{{ isDetached ? '🔴 Detached' : '🟢 Attached' }}</span>
+        </div>
+        <div class="detach-actions">
+          <button class="btn" [class.danger-btn]="!isDetached" [class.success-btn]="isDetached" (click)="toggleDetach()">
+            {{ isDetached ? '🔌 reattach()' : '🔌 detach()' }}
+          </button>
+          <button class="btn secondary" [disabled]="!isDetached" (click)="forceDetect()">
+            🔎 detectChanges()
+          </button>
+        </div>
+      </div>
+      <div class="detection-log">
+        @if (detachLog.length === 0) {
+          <span class="log-empty">Clique em detach() para ver o comportamento.</span>
+        }
+        @for (entry of detachLog; track $index) {
+          <div class="log-entry" [class.onpush-entry]="entry.startsWith('✅') || entry.startsWith('🔎')" [class.default-entry]="entry.startsWith('  counter')">
+            {{ entry }}
+          </div>
+        }
+      </div>
+    </div>
+
+  </div>
+</section>

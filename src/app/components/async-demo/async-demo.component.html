@@ -1,0 +1,87 @@
+<section class="demo">
+  <div class="demo-header">
+    <h2 class="demo-title">🔄 Async Pipe + OnPush</h2>
+    <p class="demo-subtitle">
+      O <code>async</code> pipe chama <code>markForCheck()</code> automaticamente quando o
+      Observable emite — perfeito para OnPush.
+    </p>
+  </div>
+
+  <div class="info-box">
+    <strong>Por que funciona?</strong> O <code>async</code> pipe faz a assinatura e, ao receber
+    um novo valor, notifica o Angular via <code>ChangeDetectorRef.markForCheck()</code>.
+    Você ganha OnPush + reatividade sem nenhum código manual.
+  </div>
+
+  <div class="streams-grid">
+    <div class="stream-card">
+      <div class="stream-header">
+        <span class="stream-icon">🕐</span>
+        <span class="stream-label">Relógio em tempo real</span>
+        <span class="badge onpush">async</span>
+      </div>
+      <div class="stream-value clock">
+        {{ ticker$ | async }}
+      </div>
+      <p class="stream-hint">Atualiza a cada <strong>1s</strong> via <code>interval(1000)</code></p>
+    </div>
+
+    <div class="stream-card">
+      <div class="stream-header">
+        <span class="stream-icon">📈</span>
+        <span class="stream-label">Preços simulados</span>
+        <span class="badge onpush">async</span>
+      </div>
+      @if (price$ | async; as prices) {
+        <div class="prices">
+          <div class="price-item">
+            <span class="price-symbol">BTC</span>
+            <span class="price-value btc">$ {{ prices.btc | number:'1.2-2' }}</span>
+          </div>
+          <div class="price-item">
+            <span class="price-symbol">ETH</span>
+            <span class="price-value eth">$ {{ prices.eth | number:'1.2-2' }}</span>
+          </div>
+        </div>
+      }
+      <p class="stream-hint">Atualiza a cada <strong>2s</strong></p>
+    </div>
+  </div>
+
+  <div class="notif-section">
+    <div class="notif-header">
+      <span>🔔 Feed de notificações</span>
+      <span class="badge onpush">async · a cada 3s</span>
+    </div>
+    <div class="notif-list">
+      @if (notifications$ | async; as notifs) {
+        @for (n of notifs; track n.id) {
+          <div class="notif-item" [class]="'notif-' + n.type">
+            <span class="notif-dot"></span>
+            <span class="notif-msg">{{ n.msg }}</span>
+            <span class="notif-time">{{ n.ts }}</span>
+          </div>
+        }
+      } @else {
+        <div class="notif-empty">Aguardando primeira notificação…</div>
+      }
+    </div>
+  </div>
+
+  <div class="insight-grid">
+    <div class="insight-card onpush-insight">
+      <div class="insight-icon">✅</div>
+      <div>
+        <strong>async pipe é OnPush-friendly</strong>
+        <p>Toda vez que o Observable emite, o pipe marca o componente para verificação automaticamente.</p>
+      </div>
+    </div>
+    <div class="insight-card default-insight">
+      <div class="insight-icon">⚠️</div>
+      <div>
+        <strong>Evite subscribe manual</strong>
+        <p>Assinar manualmente e guardar em propriedade não funciona com OnPush — o Angular não sabe que o valor mudou.</p>
+      </div>
+    </div>
+  </div>
+</section>

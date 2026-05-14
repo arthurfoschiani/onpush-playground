@@ -1,0 +1,74 @@
+<section class="demo">
+  <div class="demo-header">
+    <h2 class="demo-title">📦 Inputs: Mutável vs Imutável</h2>
+    <p class="demo-subtitle">
+      OnPush compara referências — não conteúdo. Mutar o objeto diretamente engana o detector.
+    </p>
+  </div>
+
+  <div class="warn-box">
+    <strong>Armadilha clássica:</strong> <code>this.user.score++</code> muda o valor mas
+    <em>não cria um novo objeto</em>. O OnPush vê a mesma referência e não re-renderiza.
+    Use <code>{{ '{' }}...obj{{ '}' }}</code> ou <code>Object.assign</code> para criar uma nova referência.
+  </div>
+
+  <div class="cards-grid">
+    <div class="scenario-wrap">
+      <p class="scenario-label danger-label">🚫 Cenário problemático — mutação direta</p>
+      <app-user-card [user]="mutUser" />
+      <div class="scenario-actions">
+        <button class="btn danger-btn" (click)="mutateDirect()">
+          Mutar diretamente <code>user.score++</code>
+        </button>
+        <button class="btn success-btn" (click)="mutateSpread()">
+          Corrigir com spread
+        </button>
+      </div>
+    </div>
+
+    <div class="scenario-wrap">
+      <p class="scenario-label success-label">✅ Cenário correto — nova referência</p>
+      <app-user-card [user]="immUser" />
+      <div class="scenario-actions">
+        <button class="btn success-btn" (click)="updateImmutable()">
+          Atualizar imutável
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <button class="btn secondary" style="align-self:flex-start" (click)="reset()">↺ Reset</button>
+
+  <div>
+    <p class="section-title">Log de ações</p>
+    <div class="detection-log">
+      @if (logs.length === 0) {
+        <span class="log-empty">Nenhuma ação ainda.</span>
+      }
+      @for (entry of logs; track $index) {
+        <div
+          class="log-entry"
+          [class.onpush-entry]="entry.startsWith('✅')"
+          [class.default-entry]="entry.startsWith('❌')"
+        >{{ entry }}</div>
+      }
+    </div>
+  </div>
+
+  <div class="insight-grid">
+    <div class="insight-card onpush-insight">
+      <div class="insight-icon">🔑</div>
+      <div>
+        <strong>Regra de ouro</strong>
+        <p>Com OnPush, sempre produza novos objetos/arrays ao invés de mutar os existentes. Pense em imutabilidade.</p>
+      </div>
+    </div>
+    <div class="insight-card default-insight">
+      <div class="insight-icon">💡</div>
+      <div>
+        <strong>Por que isso importa?</strong>
+        <p>Comparação por referência (<code>===</code>) é O(1) — muito mais rápida que comparação profunda de objetos.</p>
+      </div>
+    </div>
+  </div>
+</section>

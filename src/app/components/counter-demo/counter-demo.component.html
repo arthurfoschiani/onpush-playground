@@ -1,0 +1,67 @@
+<section class="demo">
+  <div class="demo-header">
+    <div>
+      <h2 class="demo-title">⚡ Default vs OnPush</h2>
+      <p class="demo-subtitle">
+        Veja quantas vezes o Angular executa a detecção de mudanças em cada estratégia.
+      </p>
+    </div>
+  </div>
+
+  <div class="info-box" style="margin-bottom:24px">
+    <strong>Como funciona:</strong> Clique em <strong>"Incrementar"</strong> para mudar o valor do
+    &#64;Input — ambos os filhos atualizam. Clique em <strong>"Ruído"</strong> para disparar um evento
+    sem mudar o input. O componente <strong>Default</strong> sempre re-renderiza; o
+    <strong>OnPush</strong> ignora e economiza ciclos.
+  </div>
+
+  <div class="children-grid">
+    <app-counter-child-default [value]="counter" />
+    <app-counter-child-onpush  [value]="counter" />
+  </div>
+
+  <div class="controls">
+    <button class="btn primary" (click)="incrementCounter()">
+      + Incrementar counter
+    </button>
+    <button class="btn secondary" (click)="triggerNoise()">
+      🔔 Disparar Ruído (sem mudar input)
+    </button>
+    <button class="btn danger-btn" (click)="reset()">
+      ↺ Reset
+    </button>
+  </div>
+
+  <div>
+    <p class="section-title">Log de eventos</p>
+    <div class="detection-log">
+      @if (logs.length === 0) {
+        <span class="log-empty">Nenhum evento ainda. Use os botões acima.</span>
+      }
+      @for (entry of logs; track $index) {
+        <div class="log-entry" [class]="entry.type + '-entry'">
+          <span class="log-time">{{ entry.time }}</span>
+          <span class="log-sep"> › </span>
+          <span>{{ entry.msg }}</span>
+        </div>
+      }
+    </div>
+  </div>
+
+  <div class="insight-grid">
+    <div class="insight-card onpush-insight">
+      <div class="insight-icon">✅</div>
+      <div>
+        <strong>OnPush reduz trabalho</strong>
+        <p>O Angular pula a checagem do componente quando nenhum &#64;Input mudou de referência.</p>
+      </div>
+    </div>
+    <div class="insight-card default-insight">
+      <div class="insight-icon">⚠️</div>
+      <div>
+        <strong>Default verifica sempre</strong>
+        <p>Qualquer evento (click, timer, HTTP) faz o Angular checar o componente inteiro.</p>
+      </div>
+    </div>
+  </div>
+</section>
