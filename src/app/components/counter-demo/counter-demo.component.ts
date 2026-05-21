@@ -14,7 +14,7 @@ export interface LogEntry {
   type: 'onpush' | 'default' | 'info';
 }
 
-// ── Child: Default strategy ───────────────────────────────────────────────────
+// Child: Default strategy
 @Component({
   selector: 'app-counter-child-default',
   standalone: true,
@@ -48,7 +48,7 @@ export class CounterChildDefaultComponent implements OnChanges {
   ngDoCheck() { this.checks++; }
 }
 
-// ── Child: OnPush strategy ────────────────────────────────────────────────────
+// Child: OnPush strategy
 @Component({
   selector: 'app-counter-child-onpush',
   standalone: true,
@@ -83,7 +83,7 @@ export class CounterChildOnPushComponent implements OnChanges {
   ngDoCheck() { this.checks++; }
 }
 
-// ── Parent (orchestrator) ─────────────────────────────────────────────────────
+// Parent (orchestrator)
 @Component({
   selector: 'app-counter-demo',
   standalone: true,

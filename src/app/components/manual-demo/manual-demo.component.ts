@@ -36,7 +36,7 @@ export class ManualDemoComponent implements OnDestroy {
   private taskCounter = 0;
   private timer: ReturnType<typeof setInterval> | null = null;
 
-  // ── markForCheck ──────────────────────────────────────────────────────────
+  // markForCheck
 
   addTask(label: string) {
     this.tasks = [
@@ -57,7 +57,7 @@ export class ManualDemoComponent implements OnDestroy {
     this.cdr.markForCheck();
   }
 
-  // ── runOutsideAngular ────────────────────────────────────────────────────
+  // runOutsideAngular
 
   startOutsideTimer() {
     this.addOutsideLog('⏱ Timer iniciado fora do NgZone (sem detecção)');
@@ -66,32 +66,32 @@ export class ManualDemoComponent implements OnDestroy {
       const id = setInterval(() => {
         count++;
         this.outsideValue = `Fora do NgZone: tick ${count}`;
-        this.addOutsideLog(`  tick ${count} — UI congelada`);
+        this.addOutsideLog(`  tick ${count}, UI congelada`);
         if (count >= 3) {
           clearInterval(id);
           this.addOutsideLog('🔁 Forçando re-entrada com zone.run()');
           this.zone.run(() => {
             this.outsideValue = `Zone.run() chamado após ${count} ticks!`;
             this.cdr.markForCheck();
-            this.addOutsideLog('✅ zone.run() + markForCheck() — UI atualizada');
+            this.addOutsideLog('✅ zone.run() + markForCheck(), UI atualizada');
           });
         }
       }, 600);
     });
   }
 
-  // ── detach / reattach ────────────────────────────────────────────────────
+  // detach / reattach
 
   toggleDetach() {
     if (this.isDetached) {
       this.cdr.reattach();
       this.isDetached = false;
-      this.addDetachLog('✅ reattach() — detecção restaurada');
+      this.addDetachLog('✅ reattach(), detecção restaurada');
       if (this.timer) { clearInterval(this.timer); this.timer = null; }
     } else {
       this.cdr.detach();
       this.isDetached = true;
-      this.addDetachLog('🔴 detach() — detecção desativada');
+      this.addDetachLog('🔴 detach(), detecção desativada');
       this.timer = setInterval(() => {
         this.detachCounter++;
         this.addDetachLog(`  counter = ${this.detachCounter} (UI não atualiza)`);
@@ -105,7 +105,7 @@ export class ManualDemoComponent implements OnDestroy {
 
   forceDetect() {
     this.cdr.detectChanges();
-    this.addDetachLog(`🔎 detectChanges() manual — counter=${this.detachCounter}`);
+    this.addDetachLog(`🔎 detectChanges() manual, counter=${this.detachCounter}`);
   }
 
   private addOutsideLog(msg: string) {

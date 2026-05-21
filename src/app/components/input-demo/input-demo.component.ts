@@ -13,7 +13,7 @@ export interface User {
   level: string;
 }
 
-// ── Child with OnPush ─────────────────────────────────────────────────────────
+// Child with OnPush
 @Component({
   selector: 'app-user-card',
   standalone: true,
@@ -83,7 +83,7 @@ export class UserCardComponent implements OnChanges {
   }
 }
 
-// ── Parent ────────────────────────────────────────────────────────────────────
+// Parent
 @Component({
   selector: 'app-input-demo',
   standalone: true,
@@ -100,20 +100,20 @@ export class InputDemoComponent {
   mutateDirect() {
     this.mutUser.score += 10;
     this.mutUser.level = this.getLevel(this.mutUser.score);
-    this.addLog('❌ Mutação direta: objeto é o mesmo — OnPush NÃO detecta');
+    this.addLog('❌ Mutação direta: objeto é o mesmo, OnPush NÃO detecta');
   }
 
   mutateSpread() {
     this.mutUser = { ...this.mutUser, score: this.mutUser.score + 10 };
     this.mutUser.level = this.getLevel(this.mutUser.score);
     this.mutUser = { ...this.mutUser };
-    this.addLog('✅ Spread operator: nova referência — OnPush detecta');
+    this.addLog('✅ Spread operator: nova referência, OnPush detecta');
   }
 
   updateImmutable() {
     this.immUser = { ...this.immUser, score: this.immUser.score + 10 };
     this.immUser.level = this.getLevel(this.immUser.score);
-    this.addLog('✅ Novo objeto: referência mudou — OnPush detecta');
+    this.addLog('✅ Novo objeto: referência mudou, OnPush detecta');
   }
 
   reset() {

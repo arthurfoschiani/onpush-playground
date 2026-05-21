@@ -2,7 +2,7 @@
   <div class="demo-header">
     <h2 class="demo-title">📦 Inputs: Mutável vs Imutável</h2>
     <p class="demo-subtitle">
-      OnPush compara referências — não conteúdo. Mutar o objeto diretamente engana o detector.
+      OnPush compara referências, não conteúdo. Mutar o objeto diretamente engana o detector.
     </p>
   </div>
 
@@ -14,7 +14,7 @@
 
   <div class="cards-grid">
     <div class="scenario-wrap">
-      <p class="scenario-label danger-label">🚫 Cenário problemático — mutação direta</p>
+      <p class="scenario-label danger-label">🚫 Cenário problemático, mutação direta</p>
       <app-user-card [user]="mutUser" />
       <div class="scenario-actions">
         <button class="btn danger-btn" (click)="mutateDirect()">
@@ -27,7 +27,7 @@
     </div>
 
     <div class="scenario-wrap">
-      <p class="scenario-label success-label">✅ Cenário correto — nova referência</p>
+      <p class="scenario-label success-label">✅ Cenário correto, nova referência</p>
       <app-user-card [user]="immUser" />
       <div class="scenario-actions">
         <button class="btn success-btn" (click)="updateImmutable()">
@@ -67,7 +67,7 @@
       <div class="insight-icon">💡</div>
       <div>
         <strong>Por que isso importa?</strong>
-        <p>Comparação por referência (<code>===</code>) é O(1) — muito mais rápida que comparação profunda de objetos.</p>
+        <p>Comparação por referência (<code>===</code>) é O(1), muito mais rápida que comparação profunda de objetos.</p>
       </div>
     </div>
   </div>
